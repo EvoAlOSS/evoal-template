@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Plugin dependency for configuring maven properly -->
+  <parent>
+      <groupId>de.evoal</groupId>
+      <artifactId>core.plugin</artifactId>
+      <version>0.9.0-SNAPSHOT</version>
+  </parent>
+
+  <!-- Replace settings to your needs -->
+  <groupId>com.example</groupId>
+  <artifactId>plugin</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <name>EvoAl - Plugin Template</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>de.evoal</groupId>
+      <artifactId>generator.main</artifactId>
+      <version>${project.parent.version}</version>
+      <!-- Make the dependency provided to avoid packaging of other plugins. -->
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <!-- Load EvoAl dependencies from EvoAl's package registry -->
+  <repositories>
+    <repository>
+      <id>evoal-artifacts</id>
+      <name>EvoAl - Artifacts</name>
+      <url>https://gitlab.informatik.uni-bremen.de/api/v4/projects/30380/packages/maven</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+</project>
