@@ -1,0 +1,7 @@
+type 'normal-distribution' {
+	'μ' : float;
+    'σ' : float;
+}
+
+type 'identity' {
+}

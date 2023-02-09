@@ -1,11 +1,16 @@
 module com.example.extension {
     // declare dependencies to evoal
-    requires de.evoal.core;
+    requires de.evoal.core.main;
     requires de.evoal.generator.main;
 
     // CDI related dependencies
     requires jakarta.inject.api;
     requires jakarta.enterprise.cdi.api;
+
+    // logging
+    requires org.slf4j;
+
+
 
     // open the package to CDI allowing CDI to create instances using reflection.
     opens com.example to weld.core.impl;

@@ -1,0 +1,14 @@
+use "classpath:/identity-simple/generator.dl";
+use "/identity-simple/generator.dl";
+use "generator.dl";
+use "test.ddl";
+
+pipeline example [
+     step {
+     	component 'identity' {
+     	}
+     	
+     	reads [data 'x:0'];
+     	writes [data 'x:1']; 		
+     }
+]

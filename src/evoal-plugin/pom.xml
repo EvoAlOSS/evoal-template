@@ -30,6 +30,13 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
     </dependency>
+
+    <dependency>
+      <groupId>de.evoal</groupId>
+      <artifactId>core.junit</artifactId>
+      <version>0.9.0-SNAPSHOT</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <!-- Load EvoAl dependencies from EvoAl's package registry -->
