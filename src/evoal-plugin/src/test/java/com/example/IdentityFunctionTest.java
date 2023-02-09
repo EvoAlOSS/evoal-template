@@ -30,7 +30,7 @@ public class IdentityFunctionTest {
         final Properties result = new IdentityFunction() // create testee
                 .init(step)                              // init testeee
                 .apply(props);                           // apply testee to test data
-        
+
         Assertions.assertEquals(2, result.size());
         Assertions.assertEquals(3.0, result.get(specification.indexOf("x:0")));
         Assertions.assertEquals(3.0, result.get(specification.indexOf("x:1")));

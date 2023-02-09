@@ -1,5 +1,3 @@
-use "classpath:/identity-simple/generator.dl";
-use "/identity-simple/generator.dl";
 use "generator.dl";
 use "test.ddl";
 
