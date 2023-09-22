@@ -3,6 +3,10 @@
 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+  </properties>
+
   <!-- Plugin dependency for configuring maven properly -->
   <parent>
       <groupId>de.evoal</groupId>
@@ -44,7 +48,8 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
     <repository>
       <id>evoal-artifacts</id>
       <name>EvoAl - Artifacts</name>
-      <url>https://gitlab.informatik.uni-bremen.de/api/v4/projects/30380/packages/maven</url>
+      <!-- This build uses the current develop branch for dependency resolution -->
+      <url>https://gitlab.informatik.uni-bremen.de/api/v4/projects/30380/packages/maven/develop/</url>
       <releases>
         <enabled>true</enabled>
       </releases>

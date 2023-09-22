@@ -4,7 +4,7 @@ import de.evoal.core.api.properties.Properties;
 import de.evoal.core.api.properties.PropertiesSpecification;
 import de.evoal.core.api.utils.InitializationException;
 import de.evoal.core.junit.dsl.LanguageHelper;
-import de.evoal.languages.model.generator.Configuration;
+import de.evoal.languages.model.generator.GeneratorModule;
 import de.evoal.languages.model.generator.Step;
 import de.evoal.languages.model.instance.DataReference;
 import org.junit.jupiter.api.Assertions;
@@ -14,7 +14,7 @@ public class IdentityFunctionTest {
     @Test
     public void testEmptyProperties() throws InitializationException {
         // load some configuration file from src/test/resources
-        final Configuration configuration = LanguageHelper.loadFromClasspath("identity-simple/identity.generator");
+        final GeneratorModule configuration = LanguageHelper.loadFromClasspath("identity-simple/identity.generator");
 
         // fetch step configuration for testee
         final Step step = configuration.getPipelines().get(0).getSteps().get(0);

@@ -1,5 +1,0 @@
-/**
- * Identity function that does nothing.
- */
-type 'identity' {
-}

@@ -1,0 +1,7 @@
+module com.example.generator {
+    /**
+     * Identity function that does nothing.
+     */
+    type 'identity' {
+    }
+}

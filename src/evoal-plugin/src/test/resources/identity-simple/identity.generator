@@ -1,12 +1,14 @@
-use "generator.dl";
-use "test.ddl";
+import "definitions" from com.example.generator;
+import "data" from 'identity-simple.test';
 
-pipeline example [
-     step {
-     	component 'identity' {
-     	}
-     	
-     	reads [data 'x:0'];
-     	writes [data 'x:1']; 		
-     }
-]
+module identity {
+    pipeline example [
+         step {
+            component 'identity' {
+            }
+
+            reads [data 'x:0'];
+            writes [data 'x:1'];
+         }
+    ]
+}

@@ -1,3 +1,5 @@
-data:
-	quotient real data 'x:0';
-	quotient real data 'x:1';
+module 'identity-simple.test' {
+    data:
+        quotient real data 'x:0';
+        quotient real data 'x:1';
+}
