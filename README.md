@@ -63,10 +63,19 @@ To build your plugin, you have to execute the following command:
 mvn package
 ```
 Since the template project *inherits* from ```de.evoal:core.plugin```, everything is
-prepared for a proper plugin build. Afterwards, you have to copy the resulting folder
+prepared for a proper plugin build. Afterward, you have to copy the resulting folder
 ```target/<ARTIFACT_ID>``` to your EvoAl release (simply put it into the ```plugins``` 
 folder). Alternatively, you can simply use a symbolic link. This way, you do not have
-to copy the plugin after each rebuild.
-
+to copy the plugin after each rebuild. Depending on your configuration, EvoAl will use
+your added plugin.
 
 ## Using your plugin in Eclipse
+It is planned that language extensions can read the specifications from an EvoAl 
+release. Pitifully, we haven't implemented this magic so far. Therefore, you have
+to add the definitions to the Eclipse workspace. The suggested way is to create a
+new project and add two folders to this project. The first one is called
+`definitions` and you can make it a symbolic link to the `definitions` folder of
+your EvoAl release. You can do this by clicking the button `Advanced >>`. The
+second folder is the `plugin-definitions` folder and links to the `src/main/resources`
+folder of your plugin. This way Eclipse is capable of finding all definitions when
+you write DSL files for testing.
