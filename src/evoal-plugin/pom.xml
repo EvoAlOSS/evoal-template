@@ -23,6 +23,12 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
   <dependencies>
     <dependency>
       <groupId>de.evoal</groupId>
+      <artifactId>optimisation.api</artifactId>
+      <version>${project.parent.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>de.evoal</groupId>
       <artifactId>generator.main</artifactId>
       <version>${project.parent.version}</version>
       <!-- Make the dependency provided to avoid packaging of other plugins. -->
