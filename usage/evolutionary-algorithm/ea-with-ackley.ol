@@ -1,34 +1,36 @@
-use "ackley.ddl";
 
-use "definitions/ackley.dl";
+import "definitions" from de.evoal.core.math;
 
-use "definitions/core.dl";
-use "definitions/ea.dl";
+import "definitions" from de.evoal.optimisation.core;
+import "definitions" from de.evoal.pipeline.base;
+import "definitions" from de.evoal.pipeline.benchmarks;
+import "definitions" from de.evoal.pipeline.optimisation;
 
-configuration {
-	name := "Evolutionary Algorithm with Ackley";
+import "definitions" from de.evoal.optimisation.core;
+import "definitions" from de.evoal.optimisation.ea.optimisation;
+
+import "data" from 'ackley-data';
+
+module 'ea-with-ackley' {
+	specify problem 'ackley' {
+		search for data 'x:0', data 'x:1'
+		
+		map with 'benchmark-function' {
+			'benchmarks' := [
+				'benchmark-configuration' { function := ackley {}; reads := [data 'x:0', data 'x:1']; writes := [data 'y:0']; }
+			];
+		}
+		
+		and minimise data 'y:0'
+	}
 	
-	algorithm := 'evolutionary-algorithm' {
+	configure 'evolutionary-algorithm' for 'ackley' {
 		'number-of-generations' := 1000;
 
 	    'size-of-population' := 100;
 		'maximum-age' := 100;
-	    'maximise' := false;
 
-		'initialisation' := random;
-	
-		'optimisation-function' := 'optimisation-function-description' {		
-			'optimisation-space' := [data 'x:2'];
-		    'search-space' := [data 'x:0', data 'x:1'];
-		    
-		    function := 'benchmark-function' {
-		    		benchmark := 'ackley' {
-						'a' := 20.0;
-						'b' := 0.2;
-						'c' := 6.283185307179586;
-		    		};
-		    };
-		};
+		'initialisation' := 'random-population' {};
 	
 	    'comparator' := 'weighted-sum' {
 	    	weights := [1.0];
@@ -69,7 +71,6 @@ configuration {
 				'correlation-line-crossover' {
 					position := 0.3; 
 					probability := 0.6;
-					threshold := 0.7;
 					
 				}
 			];
@@ -81,9 +82,6 @@ configuration {
 			];
 		};
 
-	};
-	
-	statistics := statistics {
-		writer := ['best-candidate-statistics'];
-	};
+	    document := [ 'best-candidate-per-iteration' {} ];
+	}
 }

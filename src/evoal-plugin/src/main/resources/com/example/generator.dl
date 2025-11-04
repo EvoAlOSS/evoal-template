@@ -1,7 +1,9 @@
+import "definitions" from 'de.evoal.pipeline.base';
+
 module com.example.generator {
     /**
      * Identity function that does nothing.
      */
-    type 'identity' {
+    type 'identity' extends Processor {
     }
 }

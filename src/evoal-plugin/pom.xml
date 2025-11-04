@@ -4,8 +4,8 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
   <modelVersion>4.0.0</modelVersion>
 
   <properties>
-    <evoal.languages.version>2025.4.0-SNAPSHOT</evoal.languages.version>
-    <evoal.version>2025.4.0.rc1.SNAPSHOT</evoal.version>
+    <evoal.languages.version>2025.10.0</evoal.languages.version>
+    <evoal.version>2025.10.0</evoal.version>
     <maven.compiler.source>17</maven.compiler.source>
   </properties>
 
@@ -14,7 +14,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
       <groupId>de.evoal</groupId>
       <artifactId>core.plugin</artifactId>
       <!-- Use the hard coded version instead of ${evoal.version} since Maven cannot resolve the variable here -->
-      <version>2025.4.0.rc1.SNAPSHOT</version>
+      <version>2025.10.0</version>
   </parent>
 
   <!-- Replace settings to your needs -->
@@ -47,7 +47,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
     <dependency>
       <groupId>de.evoal</groupId>
       <artifactId>core.junit</artifactId>
-      <version>0.9.0-SNAPSHOT</version>
+      <version>${project.parent.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -58,7 +58,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
       <id>evoal-artifacts</id>
       <name>EvoAl - Artifacts</name>
       <!-- This build uses the current develop branch for dependency resolution -->
-      <url>https://gitlab.informatik.uni-bremen.de/api/v4/projects/30380/packages/maven/develop/</url>
+      <url>https://gitlab.informatik.uni-bremen.de/api/v4/projects/30380/packages/maven/2025.10.0/</url>
       <releases>
         <enabled>true</enabled>
       </releases>

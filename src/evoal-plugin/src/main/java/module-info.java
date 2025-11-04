@@ -9,6 +9,9 @@ module com.example.extension {
 
     // logging
     requires org.slf4j;
+    requires static lombok;
+    requires de.evoal.core.interpreter;
+    requires org.eclipse.emf.ecore;
 
     // open the package to CDI allowing CDI to create instances using reflection.
     // additionally, we have to open the folder to allow EvoAl to access the .dl file

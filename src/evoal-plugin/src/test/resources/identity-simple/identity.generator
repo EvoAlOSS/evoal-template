@@ -1,4 +1,5 @@
 import "definitions" from com.example.generator;
+
 import "data" from 'identity-simple.test';
 
 module identity {
@@ -11,4 +12,7 @@ module identity {
             writes [data 'x:1'];
          }
     ]
+    
+    begin
+    end
 }
