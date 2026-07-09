@@ -1,25 +1,23 @@
 package com.example;
 
+import java.util.Collections;
+
+import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EStructuralFeature;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
 import de.evoal.core.api.dynamic.EClassProvider;
 import de.evoal.core.api.ecore.Space;
 import de.evoal.core.api.ecore.TypedEObject;
-import de.evoal.core.api.ecore.misc.SpaceHelper;
 import de.evoal.core.api.utils.InitializationException;
 import de.evoal.core.junit.dsl.LanguageHelper;
 import de.evoal.languages.model.generator.ConcreteStep;
 import de.evoal.languages.model.generator.GeneratorModule;
-import de.evoal.languages.model.generator.Step;
-import de.evoal.pipeline.api.model.PipelineComponent;
 import de.evoal.pipeline.api.model.PipelineComponentImpl;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EStructuralFeature;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-
-import java.util.Collections;
 
 public class IdentityFunctionTest {
-SpaceHelper spaceHelper = new SpaceHelper();
     @Test
     public void testEmptyProperties() throws InitializationException {
         // load some configuration file from src/test/resources

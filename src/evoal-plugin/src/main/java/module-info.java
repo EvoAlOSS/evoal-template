@@ -4,13 +4,12 @@ module com.example.extension {
     requires de.evoal.generator.main;
 
     // CDI related dependencies
-    requires jakarta.inject.api;
-    requires jakarta.enterprise.cdi.api;
+    requires jakarta.inject;
+    requires jakarta.cdi;
 
     // logging
     requires org.slf4j;
     requires static lombok;
-    requires de.evoal.core.interpreter;
     requires org.eclipse.emf.ecore;
 
     // open the package to CDI allowing CDI to create instances using reflection.
