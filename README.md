@@ -121,12 +121,20 @@ An example with a shipped library and a paper that users of the plugin should ci
 - `citations` (optional) names the entries of `credits.bib` that the authors of the library
   ask users to cite. The `citations` at the top name the entries for your plugin itself.
 - `bundled` (optional) lists native code inside the jar that has a licence of its own.
+- `contains` (optional) lists the `groupId:artifactId` of libraries whose code is inside
+  the jar of this library and that are not shipped as jars of their own, e.g. if you merge
+  two jars that export the same package. They must be part of the SBOM and are used under
+  the licence of their POM; they need no entry of their own.
 - `url` (optional) replaces the project link of the POM.
 
 From EvoAl 2027.4.0 on, the parent `de.evoal:core.plugin` checks these files during
 `mvn package`: the build fails if a shipped library has no entry, if an entry names no
 shipped library, if a licence is missing or ambiguous, if EvoAl has no text for a licence,
-or if a citation is missing, unused or not valid BibTeX. The message lists every problem.
+if a library of `contains` is missing in the SBOM or shipped as a jar of its own, or if a
+citation is missing, unused or not valid BibTeX. The message lists every problem. If all is
+well, the build marks the libraries of the SBOM that your plugin does not ship (e.g. the
+transitive dependencies of a shipped library) with the CycloneDX scope `excluded`, so that
+tools that read the SBOM, e.g. a dependency scanner, see what the plugin really ships.
 Once your plugin is installed, `bin/evoal-credits.sh` shows its libraries and citations.
 
 ## Using your plugin in Eclipse
