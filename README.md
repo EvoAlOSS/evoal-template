@@ -80,8 +80,8 @@ plugin takes part through three files in `src/main/resources/META-INF/evoal/`:
 - `credits.json` is written by you. It names the citations of your plugin itself and the
   third-party code inside its jars, and has one entry for every third-party library that
   your plugin ships.
-- `credits.bib` holds the BibTeX entries that `credits.json` cites. It is only needed if
-  there are citations.
+- `credits.bib` holds the BibTeX entries that `credits.json` and the DL types of your
+  plugin cite. It is only needed if there are citations.
 
 A library is *shipped* if the build copies its jar into `target/<ARTIFACT_ID>`, next to
 the jar of your plugin. Dependencies in the `provided` scope, e.g. EvoAl itself and other
@@ -157,12 +157,40 @@ third-party code, e.g. native code or code ported from another project, list it 
 `bin/evoal-credits.sh` lists this code with your plugin, and the release contains its
 licence texts.
 
+#### Literature of your DL types
+If a DL type or declaration (`def`) of your plugin implements a method from the literature,
+name its sources with the annotation `@Literature` (from `de.evoal.core.constraints`), and
+cite them briefly in its documentation:
+
+```
+import "definitions" from 'de.evoal.core.constraints';
+
+module de.example.operators {
+    /**
+     * Uniform crossover (Syswerda 1989): ...
+     */
+    @Literature { keys := ["syswerda1989uniform"]; }
+    type 'my-uniform-crossover' extends recombination { ... }
+}
+```
+
+The full entries go into your `credits.bib`; an entry that a module you depend on already
+defines (e.g. the EvoAl paper `berger2024evoal` of core.main) is cited, not repeated. Keys
+follow the form `<first author><year><first title word>`, e.g. `harik1997learning`; give
+the `doi` where there is one. A type also has the literature of its super types. Every
+optimisation run that uses your type lists these entries, together with the citations at
+the top of your `credits.json`, in `citations.bib` of its output folder.
+
 From EvoAl 2027.4.0 on, the parent `de.evoal:core.plugin` checks these files during
 `mvn package`: the build fails if a shipped library has no entry, if an entry names no
 shipped library, if a licence is missing or ambiguous, if EvoAl has no text for a licence,
 if a library of `contains` is missing in the SBOM or shipped as a jar of its own, if
-bundled code has no name, no licence, two entries or (at the top) no copyright notice, or
-if a citation is missing, unused or not valid BibTeX. The message lists every problem. If all is
+bundled code has no name, no licence, two entries or (at the top) no copyright notice, if
+a citation (also of a DL type) is neither in your `credits.bib` nor in the one of a
+dependency, if your `credits.bib` repeats an entry of a dependency, if an entry is unused,
+or if an entry is not valid BibTeX or lacks a field that its type requires (e.g. `journal`
+and `year` of an `@article`; supported are `article`, `book`, `incollection`,
+`inproceedings`, `mastersthesis`, `misc`, `phdthesis` and `techreport`). The message lists every problem. If all is
 well, the build marks the libraries of the SBOM that your plugin does not ship (e.g. the
 transitive dependencies of a shipped library) with the CycloneDX scope `excluded`, so that
 tools that read the SBOM, e.g. a dependency scanner, see what the plugin really ships.
