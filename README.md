@@ -71,7 +71,7 @@ your added plugin.
 
 ### Credits of your plugin
 EvoAl lists the libraries of an installation with their licence, what they are used for
-and how they are cited (`bin/evoal-credits.sh`, `bin/evoal-credits.sh bibtex` for the
+and how they are cited (`bash bin/evoal-credits.sh`, `bash bin/evoal-credits.sh bibtex` for the
 citations as BibTeX), and an EvoAl release contains their licence texts and notices. Your
 plugin takes part through three files in `src/main/resources/META-INF/evoal/`:
 
