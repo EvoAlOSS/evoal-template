@@ -207,3 +207,8 @@ your EvoAl release. You can do this by clicking the button `Advanced >>`. The
 second folder is the `plugin-definitions` folder and links to the `src/main/resources`
 folder of your plugin. This way Eclipse is capable of finding all definitions when
 you write DSL files for testing.
+
+## Licence
+The template is under the MIT No Attribution licence ([LICENSE](LICENSE)). You can
+copy and change it without keeping a notice, and you choose the licence of your plugin
+yourself. EvoAl itself is under the Apache License 2.0.
