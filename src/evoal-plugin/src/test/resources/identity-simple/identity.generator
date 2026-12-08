@@ -1,4 +1,4 @@
-import "definitions" from com.example.generator;
+import "definitions" from 'com.example.generator';
 
 import "data" from 'identity-simple.test';
 
